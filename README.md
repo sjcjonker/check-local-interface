@@ -68,3 +68,7 @@ errors/discards **per minute**, not a percentage of throughput.
 ## License
 
 Licensed under the GNU General Public License v3.0 or later (`GPL-3.0-or-later`). See [LICENSE](LICENSE).
+
+## Monitoring behaviour
+
+Return UNKNOWN immediately when another check holds the interface lock. Preserve the existing baseline.
