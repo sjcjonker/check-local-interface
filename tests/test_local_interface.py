@@ -48,6 +48,16 @@ class LocalInterfaceTests(unittest.TestCase):
             rc = plugin.run()
         return rc, stdout.getvalue().strip()
 
+    def test_busy_lock_preserves_baseline(self):
+        self.check(100)
+        state = self.root / "state" / "ens3.json"
+        before = state.read_bytes()
+        with state.with_suffix(".lock").open("a+") as lock:
+            plugin.fcntl.flock(lock, plugin.fcntl.LOCK_EX)
+            with self.assertRaisesRegex(ValueError, "another interface check"):
+                self.check(101)
+        self.assertEqual(state.read_bytes(), before)
+
     def test_baseline_rates_and_counter_perfdata(self):
         first_rc, first = self.check(100)
         self.assertEqual(first_rc, 0)
