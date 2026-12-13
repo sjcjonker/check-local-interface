@@ -58,7 +58,10 @@ def run():
     state = state_dir / (name + ".json")
     lock = state_dir / (name + ".lock")
     with lock.open("a+") as lf:
-        fcntl.flock(lf, fcntl.LOCK_EX)
+        try:
+            fcntl.flock(lf, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise ValueError("another interface check is still running") from exc
         try:
             previous = json.loads(state.read_text())
         except (OSError, ValueError, TypeError):
