@@ -72,3 +72,8 @@ Licensed under the GNU General Public License v3.0 or later (`GPL-3.0-or-later`)
 ## Monitoring behaviour
 
 Return UNKNOWN immediately when another check holds the interface lock. Preserve the existing baseline.
+
+## Upstream references
+
+- [Linux kernel interface statistics](https://docs.kernel.org/networking/statistics.html)
+- [check_snmp_int.pl reference source (Debian Sources)](https://sources.debian.org/src/nagios-snmp-plugins/2.1.0-3/plugins/check_snmp_int.pl) (functional comparison, not a code dependency).
