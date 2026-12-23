@@ -6,7 +6,7 @@ baseline between checks. Python 3.9+.
 
 ```sh
 sudo install -d -o nagios -g nagios -m 0750 /var/lib/nagios4/local-interfaces
-sudo -u nagios python3 check_local_interface.py eth0 --warning 10 --critical 20
+sudo -u nagios ./check_local_interface.py eth0 --warning 10 --critical 20
 ```
 
 Replace `eth0` with the interface name. `--state-dir` overrides the state path.
